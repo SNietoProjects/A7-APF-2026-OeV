@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Tema 7 — Ley de Transparencia: Derecho de Acceso a la Información Pública | Opositar en Valencia</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --naranja: #d97706; --naranja-claro: #fef3c7; --naranja-borde: #f59e0b;
+    --azul-oscuro: #1e293b; --texto: #374151; --texto-suave: #6b7280;
+    --borde: #e5e7eb; --fondo: #fafaf9; --blanco: #ffffff;
+    --verde: #166534; --verde-bg: #f0fdf4; --verde-borde: #86efac;
+    --rojo: #991b1b; --rojo-bg: #fef2f2; --rojo-borde: #fca5a5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Source Sans 3', sans-serif; background: var(--fondo); color: var(--texto); min-height: 100vh; font-size: 16px; line-height: 1.6; }
+  header { background: var(--blanco); border-bottom: 1px solid var(--borde); }
+  .header-top { max-width: 860px; margin: 0 auto; padding: 1.4rem 1.5rem 1rem; display: flex; align-items: flex-start; gap: 1.2rem; }
+  .header-logo { width: 48px; height: 48px; border-radius: 8px; object-fit: contain; flex-shrink: 0; }
+  .header-textos { flex: 1; }
+  .header-site { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--naranja); font-weight: 600; margin-bottom: 3px; }
+  .header-titulo { font-family: 'Lora', serif; font-size: clamp(1.2rem, 3.5vw, 1.7rem); font-weight: 700; color: var(--azul-oscuro); line-height: 1.2; }
+  .header-sub { font-size: 0.88rem; color: var(--texto-suave); margin-top: 4px; }
+  .header-meta { background: var(--naranja-claro); border-top: 1px solid #fde68a; padding: 0.55rem 1.5rem; }
+  .header-meta-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; font-size: 0.83rem; color: #92400e; font-weight: 500; }
+  .barra-wrap { position: sticky; top: 0; z-index: 100; background: var(--blanco); border-bottom: 1px solid var(--borde); padding: 0.6rem 1.5rem; box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+  .barra-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; gap: 1rem; }
+  .barra-track { flex: 1; height: 6px; background: #f3f4f6; border-radius: 99px; overflow: hidden; }
+  .barra-fill { height: 100%; background: var(--naranja); border-radius: 99px; transition: width 0.35s ease; width: 0%; }
+  .barra-num { font-size: 13px; font-weight: 600; color: var(--azul-oscuro); white-space: nowrap; min-width: 52px; }
+  .barra-score { font-size: 13px; color: var(--texto-suave); white-space: nowrap; }
+  .barra-score .ok { color: var(--verde); font-weight: 600; }
+  .barra-score .ko { color: var(--rojo); font-weight: 600; }
+  main { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+  .card { background: var(--blanco); border: 1px solid var(--borde); border-radius: 10px; padding: 1.5rem 1.6rem; margin-bottom: 1.4rem; transition: box-shadow 0.2s; }
+  .card:hover { box-shadow: 0 3px 14px rgba(0,0,0,0.06); }
+  .card-num { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--naranja); margin-bottom: 0.5rem; }
+  .card-pregunta { font-family: 'Lora', serif; font-size: 1rem; font-weight: 600; line-height: 1.55; color: var(--azul-oscuro); margin-bottom: 1.1rem; }
+  .opciones { display: flex; flex-direction: column; gap: 0.45rem; }
+  .opcion { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.7rem 1rem; border: 1.5px solid var(--borde); border-radius: 7px; cursor: pointer; background: var(--blanco); text-align: left; font-family: 'Source Sans 3', sans-serif; font-size: 0.93rem; color: var(--texto); line-height: 1.5; transition: border-color 0.15s, background 0.15s; width: 100%; }
+  .opcion:hover:not(:disabled) { border-color: var(--naranja-borde); background: var(--naranja-claro); }
+  .opcion .letra { font-weight: 700; color: var(--naranja); min-width: 18px; font-size: 0.85rem; margin-top: 2px; flex-shrink: 0; }
+  .opcion.correcta { border-color: var(--verde-borde); background: var(--verde-bg); color: var(--verde); }
+  .opcion.correcta .letra { color: #15803d; }
+  .opcion.incorrecta { border-color: var(--rojo-borde); background: var(--rojo-bg); color: var(--rojo); }
+  .opcion.incorrecta .letra { color: var(--rojo); }
+  .opcion:disabled { cursor: default; }
+  .explicacion { display: none; margin-top: 1rem; padding: 0.9rem 1rem 0.9rem 1.1rem; background: #fffbeb; border-left: 3px solid var(--naranja); border-radius: 0 6px 6px 0; font-size: 0.875rem; line-height: 1.65; color: var(--texto); }
+  .explicacion.visible { display: block; animation: fadeIn 0.22s ease; }
+  .explicacion strong { color: var(--azul-oscuro); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+  .resultado { display: none; background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; padding: 2.5rem 2rem 2rem; margin: 1.5rem 0 2rem; text-align: center; }
+  .resultado.visible { display: block; animation: fadeIn 0.3s ease; }
+  .resultado-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--naranja); font-weight: 600; margin-bottom: 0.5rem; }
+  .resultado h2 { font-family: 'Lora', serif; font-size: 1.75rem; font-weight: 700; color: var(--azul-oscuro); margin-bottom: 0.3rem; }
+  .resultado-nota { font-size: 3.2rem; font-weight: 700; color: var(--azul-oscuro); line-height: 1; margin: 1rem 0 0.3rem; font-family: 'Lora', serif; }
+  .resultado-nota span { color: var(--naranja); }
+  .calif-badge { display: inline-block; padding: 5px 16px; border-radius: 99px; font-size: 0.9rem; font-weight: 600; margin: 0.6rem 0 1.5rem; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 1.5rem; }
+  .stat { background: var(--fondo); border: 1px solid var(--borde); border-radius: 8px; padding: 0.9rem 0.5rem; }
+  .stat-num { font-size: 1.9rem; font-weight: 700; font-family: 'Lora', serif; }
+  .stat-lab { font-size: 0.78rem; color: var(--texto-suave); margin-top: 2px; }
+  .resultado-hint { font-size: 0.85rem; color: var(--texto-suave); margin-bottom: 1.2rem; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 0.7rem 1.6rem; border-radius: 7px; font-family: 'Source Sans 3', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.18s; }
+  .btn-naranja { background: var(--naranja); color: white; }
+  .btn-naranja:hover { background: #b45309; transform: translateY(-1px); }
+  .divider { text-align: center; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--texto-suave); margin: 2rem 0 1.5rem; display: flex; align-items: center; gap: 1rem; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--borde); }
+  @media (max-width: 580px) { main { padding: 1.2rem 1rem 4rem; } .card { padding: 1.1rem; } .stats { grid-template-columns: 1fr 1fr; } .header-top { padding: 1rem; gap: 0.8rem; } .header-meta { padding: 0.5rem 1rem; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <img class="header-logo"
+      src="https://opositorgva.wordpress.com/wp-content/uploads/2024/04/cropped-opositar-en-valencia-logo-sin-fondo.png"
+      alt="Opositar en Valencia" onerror="this.style.display='none'">
+    <div class="header-textos">
+      <div class="header-site">Opositar en Valencia · GVA</div>
+      <div class="header-titulo">Tema 7 — Ley 19/2013, de Transparencia, Acceso a la Información Pública y Buen Gobierno</div>
+      <div class="header-sub">Título I, Capítulo III · Derecho de Acceso a la Información Pública · Subalterno APT-APF</div>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div class="header-meta-inner">
+      <span>📋 50 preguntas</span>
+      <span>🎯 Nivel medio-alto</span>
+      <span>🔀 Orden aleatorio en cada intento</span>
+      <span>✅ Explicación en cada respuesta</span>
+    </div>
+  </div>
+</header>
+
+<div class="barra-wrap">
+  <div class="barra-inner">
+    <div class="barra-track"><div class="barra-fill" id="barraFill"></div></div>
+    <span class="barra-num" id="barraNum">0 / 50</span>
+    <span class="barra-score"><span class="ok" id="scoreOk">✓ 0</span> &nbsp;<span class="ko" id="scoreKo">✗ 0</span></span>
+  </div>
+</div>
+
+<main id="mainContent"></main>
+
+<script>
+const BANCO = [
+  {
+    p: "Según el artículo 12 de la Ley 19/2013, ¿en qué precepto constitucional se fundamenta el derecho de acceso a la información pública?",
+    ops: ["Artículo 20.1.d) de la Constitución Española", "Artículo 105.b) de la Constitución Española", "Artículo 23.2 de la Constitución Española", "Artículo 9.3 de la Constitución Española"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 12 de la Ley 19/2013 establece que todas las personas tienen derecho a acceder a la información pública en los términos previstos en el artículo 105.b) de la Constitución Española, desarrollados por esta Ley. Este precepto constitucional encomienda a la ley regular el acceso de los ciudadanos a los archivos y registros administrativos."
+  },
+  {
+    p: "¿A quiénes reconoce el artículo 12 de la Ley 19/2013 el derecho de acceso a la información pública?",
+    ops: ["Solo a los ciudadanos españoles mayores de edad", "A todas las personas, sin distinción de nacionalidad, residencia o edad", "Solo a las personas físicas con interés legítimo acreditado", "A los ciudadanos españoles y de la Unión Europea, excluyendo a terceros países"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 12 de la Ley 19/2013 establece que todas las personas tienen derecho a acceder a la información pública. La ley configura este derecho con carácter universal, sin exigir nacionalidad, residencia o condición específica alguna, lo que lo distingue de otros derechos administrativos que sí exigen interés legítimo o cualificado."
+  },
+  {
+    p: "¿Qué normativa adicional puede ser de aplicación al derecho de acceso, según el segundo párrafo del artículo 12 de la Ley 19/2013?",
+    ops: ["La normativa de la Unión Europea sobre protección de datos, con carácter prevalente", "La correspondiente normativa autonómica, en el ámbito de sus respectivas competencias", "Únicamente los reglamentos de desarrollo aprobados por el Gobierno del Estado", "La normativa internacional sobre acceso a la información, ratificada por España"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 12 de la Ley 19/2013 establece que, en el ámbito de sus respectivas competencias, será de aplicación la correspondiente normativa autonómica. Esto significa que las Comunidades Autónomas pueden desarrollar su propia regulación del derecho de acceso, complementando o desarrollando el régimen básico estatal."
+  },
+  {
+    p: "Según el artículo 13 de la Ley 19/2013, ¿qué se entiende por información pública?",
+    ops: ["Únicamente los documentos administrativos que hayan sido objeto de publicación oficial en un diario oficial", "Los contenidos o documentos, cualquiera que sea su formato o soporte, que obren en poder de los sujetos incluidos en el ámbito de aplicación del título y que hayan sido elaborados o adquiridos en el ejercicio de sus funciones", "Solo los expedientes administrativos finalizados mediante resolución firme", "Los documentos que contengan datos estadísticos generados por la Administración Pública"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 13 de la Ley 19/2013 define información pública como los contenidos o documentos, cualquiera que sea su formato o soporte, que obren en poder de alguno de los sujetos incluidos en el ámbito de aplicación de este título y que hayan sido elaborados o adquiridos en el ejercicio de sus funciones. Esta definición es amplia: incluye cualquier soporte y tanto información elaborada como adquirida."
+  },
+  {
+    p: "¿Es relevante el formato o soporte del documento para que sea considerado información pública, según el artículo 13 de la Ley 19/2013?",
+    ops: ["Sí, solo se considera información pública la que conste en soporte papel debidamente registrado", "No, la ley establece expresamente que es indiferente cualquiera que sea su formato o soporte", "Sí, solo se incluyen los documentos electrónicos firmados digitalmente", "Sí, solo los documentos que hayan sido sometidos a trámite de información pública formal"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 13 de la Ley 19/2013 establece expresamente que es indiferente cualquiera que sea el formato o soporte del documento o contenido. Esto incluye documentos en papel, formato electrónico, audiovisual, bases de datos u otros soportes, siempre que reúnan el requisito de haber sido elaborados o adquiridos en el ejercicio de las funciones del sujeto obligado."
+  },
+  {
+    p: "Según el artículo 14.1 de la Ley 19/2013, ¿cuántos límites generales al derecho de acceso se enumeran?",
+    ops: ["Ocho límites", "Diez límites", "Doce límites", "Quince límites"],
+    c: 2,
+    exp: "<strong>Respuesta correcta: C.</strong> El art. 14.1 de la Ley 19/2013 enumera doce límites al derecho de acceso, identificados con las letras a) a l): seguridad nacional, defensa, relaciones exteriores, seguridad pública, prevención e investigación de ilícitos, igualdad de partes en procesos judiciales, funciones de vigilancia e inspección, intereses económicos y comerciales, política económica y monetaria, secreto profesional y propiedad intelectual, confidencialidad en toma de decisiones, y protección del medio ambiente."
+  },
+  {
+    p: "¿Cuál de los siguientes NO figura entre los límites al derecho de acceso enumerados en el artículo 14.1 de la Ley 19/2013?",
+    ops: ["La seguridad nacional y la defensa", "La protección del medio ambiente", "El interés general de los ciudadanos en conocer la gestión municipal", "El secreto profesional y la propiedad intelectual e industrial"],
+    c: 2,
+    exp: "<strong>Respuesta correcta: C.</strong> 'El interés general de los ciudadanos en conocer la gestión municipal' no figura como límite en el art. 14.1; al contrario, ese interés es precisamente el fundamento del derecho de acceso, no un límite a él. Sí son límites expresos la seguridad nacional, la defensa, la protección del medio ambiente y el secreto profesional/propiedad intelectual e industrial, todos ellos recogidos en las letras del precepto."
+  },
+  {
+    p: "¿Qué carácter deben tener los límites del derecho de acceso al aplicarse a un caso concreto, según el artículo 14.2 de la Ley 19/2013?",
+    ops: ["Automático y objetivo, sin necesidad de motivación específica en cada caso", "Justificado y proporcionado a su objeto y finalidad de protección, atendiendo a las circunstancias del caso concreto, especialmente la concurrencia de un interés público o privado superior", "Restrictivo en todo caso, primando siempre la limitación sobre el acceso a la información", "Vinculante para el órgano resolutorio, sin posibilidad de ponderación en el caso concreto"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 14.2 de la Ley 19/2013 establece que la aplicación de los límites será justificada y proporcionada a su objeto y finalidad de protección, atendiendo a las circunstancias del caso concreto, especialmente a la concurrencia de un interés público o privado superior que justifique el acceso. Esto significa que los límites no son automáticos: requieren ponderación caso por caso."
+  },
+  {
+    p: "Según el artículo 14.3 de la Ley 19/2013, ¿qué tratamiento reciben las resoluciones que aplican los límites de acceso, una vez notificadas a los interesados?",
+    ops: ["Quedan automáticamente clasificadas como secretas durante un período de 25 años", "Serán objeto de publicidad previa disociación de los datos de carácter personal que contuvieran", "No pueden ser publicadas en ningún caso, ni siquiera disociando los datos personales", "Se incorporan al expediente sin publicidad, salvo solicitud expresa del afectado"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 14.3 de la Ley 19/2013 establece que las resoluciones dictadas en aplicación de los límites serán objeto de publicidad previa disociación de los datos de carácter personal que contuvieran, una vez hayan sido notificadas a los interesados. Esto garantiza transparencia sobre el criterio aplicado, protegiendo a la vez los datos personales."
+  },
+  {
+    p: "Según el artículo 15.1 de la Ley 19/2013, ¿qué requisito se exige para acceder a información que revele ideología, afiliación sindical, religión o creencias?",
+    ops: ["Una resolución judicial previa que autorice el acceso de forma expresa", "El consentimiento expreso y por escrito del afectado, salvo que dicho afectado hubiese hecho manifiestamente públicos los datos con anterioridad a la solicitud", "Que el solicitante acredite ser investigador con fines históricos o científicos", "La autorización de la Agencia Española de Protección de Datos en cada caso concreto"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 15.1 de la Ley 19/2013 establece que si la información contuviera datos que revelen ideología, afiliación sindical, religión o creencias, el acceso únicamente se podrá autorizar con consentimiento expreso y por escrito del afectado, salvo que éste hubiese hecho manifiestamente públicos los datos con anterioridad a que se solicitase el acceso."
+  },
+  {
+    p: "¿Qué dos vías alternativas permiten el acceso a datos relativos a origen racial, salud, vida sexual, datos genéticos o biométricos, según el artículo 15.1 de la Ley 19/2013?",
+    ops: ["El consentimiento expreso del afectado, o estar amparado por una norma con rango de ley", "El interés periodístico acreditado, o la autorización del Consejo de Transparencia y Buen Gobierno", "La mayoría de edad del solicitante, o que el dato tenga más de cincuenta años de antigüedad", "El consentimiento tácito del afectado, o la falta de oposición expresa en el plazo de quince días"],
+    c: 0,
+    exp: "<strong>Respuesta correcta: A.</strong> El art. 15.1 de la Ley 19/2013 establece que para datos relativos al origen racial, salud, vida sexual, datos genéticos o biométricos, o relativos a infracciones penales o administrativas que no conllevasen amonestación pública, el acceso solo se podrá autorizar si se cuenta con el consentimiento expreso del afectado o si aquel estuviera amparado por una norma con rango de ley."
+  },
+  {
+    p: "Según el artículo 15.2 de la Ley 19/2013, ¿qué regla general se aplica al acceso a información con datos meramente identificativos relacionados con la organización, funcionamiento o actividad pública del órgano?",
+    ops: ["Se deniega siempre, salvo autorización judicial expresa", "Se concederá el acceso, salvo que en el caso concreto prevalezca la protección de datos personales u otros derechos constitucionalmente protegidos sobre el interés público en la divulgación", "Se exige siempre consentimiento expreso del afectado, incluso para datos meramente identificativos", "Se concede únicamente si el solicitante acredita un interés legítimo cualificado"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 15.2 de la Ley 19/2013 establece la regla general favorable al acceso: con carácter general se concederá el acceso a información con datos meramente identificativos relacionados con la organización, funcionamiento o actividad pública del órgano, salvo que excepcionalmente prevalezca la protección de datos u otros derechos constitucionalmente protegidos sobre el interés público en la divulgación."
+  },
+  {
+    p: "Cuando la información solicitada no contenga datos especialmente protegidos, ¿qué debe hacer el órgano competente antes de conceder el acceso, según el artículo 15.3 de la Ley 19/2013?",
+    ops: ["Solicitar autorización previa a la Agencia Española de Protección de Datos en todos los casos", "Conceder el acceso previa ponderación suficientemente razonada del interés público en la divulgación y los derechos de los afectados, en particular su derecho a la protección de datos personales", "Denegar siempre el acceso salvo que el solicitante acredite ser un medio de comunicación acreditado", "Suspender el procedimiento hasta obtener el consentimiento expreso de todos los afectados"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 15.3 de la Ley 19/2013 establece que, cuando la información no contenga datos especialmente protegidos, el órgano concederá el acceso previa ponderación suficientemente razonada del interés público en la divulgación de la información y los derechos de los afectados, en particular su derecho fundamental a la protección de datos personales."
+  },
+  {
+    p: "¿Cuál de los siguientes NO es uno de los criterios de ponderación que el órgano debe tomar en consideración según el artículo 15.3 de la Ley 19/2013?",
+    ops: ["El menor perjuicio a los afectados derivado del transcurso de los plazos del artículo 57 de la Ley de Patrimonio Histórico Español", "La justificación por el solicitante de su petición en el ejercicio de un derecho, o su condición de investigador con fines históricos, científicos o estadísticos", "El número de solicitudes de acceso presentadas anteriormente por el mismo solicitante", "La mayor garantía de los derechos de los afectados si los datos afectan a su intimidad, seguridad, o se refieren a menores de edad"],
+    c: 2,
+    exp: "<strong>Respuesta correcta: C.</strong> El número de solicitudes anteriores del mismo solicitante no es uno de los cuatro criterios de ponderación del art. 15.3. Los criterios reales son: a) el menor perjuicio derivado del transcurso de plazos (art. 57 Ley de Patrimonio Histórico); b) la justificación de la petición o la condición de investigador; c) el menor perjuicio si los datos son meramente identificativos; d) la mayor garantía si afecta a intimidad, seguridad o menores."
+  },
+  {
+    p: "Según el artículo 15.4 de la Ley 19/2013, ¿se aplican las restricciones de los apartados anteriores cuando se realiza la disociación de los datos personales?",
+    ops: ["Sí, las restricciones se mantienen siempre, con independencia de la disociación de los datos", "No será aplicable lo establecido en los apartados anteriores si el acceso se efectúa previa disociación de los datos personales de modo que se impida la identificación de las personas afectadas", "Solo se exceptúan las restricciones cuando la disociación sea total e irreversible mediante certificado notarial", "La disociación solo exime de la restricción si el solicitante presta su consentimiento expreso adicional"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 15.4 de la Ley 19/2013 establece que las restricciones de los apartados anteriores no son aplicables si el acceso se efectúa previa disociación de los datos de carácter personal, de modo que se impida la identificación de las personas afectadas. La disociación o anonimización es, por tanto, una vía habitual para conceder el acceso preservando la privacidad."
+  },
+  {
+    p: "¿Qué normativa resulta aplicable al tratamiento posterior de los datos personales obtenidos a través del ejercicio del derecho de acceso, según el artículo 15.5 de la Ley 19/2013?",
+    ops: ["No existe normativa específica aplicable a este tratamiento posterior", "La normativa de protección de datos personales será de aplicación al tratamiento posterior de los datos obtenidos", "Únicamente las normas internas del órgano que facilitó el acceso a la información", "La normativa de transparencia, con exclusión de la normativa de protección de datos"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 15.5 de la Ley 19/2013 establece que la normativa de protección de datos personales será de aplicación al tratamiento posterior de los datos personales obtenidos a través del ejercicio del derecho de acceso. Esto significa que quien recibe la información queda sujeto a las obligaciones de protección de datos respecto del uso que haga de ella."
+  },
+  {
+    p: "¿Qué es el acceso parcial regulado en el artículo 16 de la Ley 19/2013?",
+    ops: ["El acceso limitado a solo una parte de los solicitantes cuando son varios", "La posibilidad de conceder el acceso a la información omitiendo la parte afectada por algún límite, cuando dicho límite no afecte a la totalidad de la información, salvo que resulte una información distorsionada o sin sentido", "Un derecho exclusivo de los investigadores acreditados para acceder a fragmentos de documentos clasificados", "Un trámite previo obligatorio antes de presentar cualquier solicitud de acceso a la información"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 16 de la Ley 19/2013 regula el acceso parcial: cuando alguno de los límites del art. 14 no afecte a la totalidad de la información, se concederá el acceso parcial omitiendo la parte afectada por el límite, salvo que de ello resulte una información distorsionada o que carezca de sentido, en cuyo caso debe indicarse al solicitante que parte de la información ha sido omitida."
+  },
+  {
+    p: "Según el artículo 17.1 de la Ley 19/2013, ¿a quién debe dirigirse la solicitud de acceso cuando la información está en posesión de personas que prestan servicios públicos o ejercen potestades administrativas?",
+    ops: ["Directamente a la persona física o jurídica que presta el servicio público", "A la Administración, organismo o entidad a la que se encuentren vinculadas dichas personas", "Al Consejo de Transparencia y Buen Gobierno, como órgano centralizado de tramitación", "Al Defensor del Pueblo, como garante de los derechos de los ciudadanos"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 17.1 de la Ley 19/2013 establece que cuando se trate de información en posesión de personas físicas o jurídicas que presten servicios públicos o ejerzan potestades administrativas, la solicitud se dirigirá a la Administración, organismo o entidad de las previstas en el art. 2.1 a las que se encuentren vinculadas, y no directamente al prestador del servicio."
+  },
+  {
+    p: "¿Qué elementos debe permitir constatar la solicitud de acceso a la información, según el artículo 17.2 de la Ley 19/2013?",
+    ops: ["Solo la identidad del solicitante y un domicilio postal a efectos de notificaciones", "La identidad del solicitante, la información que se solicita, una dirección de contacto preferentemente electrónica y, en su caso, la modalidad de acceso preferida", "El interés legítimo del solicitante en obtener la información requerida", "El número de identificación fiscal del solicitante y su lugar de residencia habitual"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 17.2 de la Ley 19/2013 establece que la solicitud podrá presentarse por cualquier medio que permita constatar: a) la identidad del solicitante; b) la información que se solicita; c) una dirección de contacto, preferentemente electrónica; d) en su caso, la modalidad preferida para acceder a la información solicitada."
+  },
+  {
+    p: "Según el artículo 17.3 de la Ley 19/2013, ¿está obligado el solicitante a motivar su solicitud de acceso a la información?",
+    ops: ["Sí, la motivación es un requisito esencial sin el cual la solicitud será inadmitida", "No está obligado a motivarla, aunque puede exponer los motivos que podrán ser tenidos en cuenta en la resolución; la ausencia de motivación no será por sí sola causa de rechazo", "Sí, debe acreditar un interés legítimo directo en la información solicitada", "Solo está obligado a motivar la solicitud cuando se trate de información con datos personales especialmente protegidos"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 17.3 de la Ley 19/2013 establece que el solicitante no está obligado a motivar su solicitud, aunque puede exponer los motivos por los que la solicita, los cuales podrán ser tenidos en cuenta al resolver. La ausencia de motivación no será, por sí sola, causa de rechazo de la solicitud. Es un rasgo esencial de este derecho: no se exige interés cualificado."
+  },
+  {
+    p: "¿En qué lengua puede dirigirse el solicitante a las Administraciones Públicas, según el artículo 17.4 de la Ley 19/2013?",
+    ops: ["Únicamente en castellano, como lengua oficial del Estado", "En cualquiera de las lenguas cooficiales del Estado en el territorio en el que radique la Administración en cuestión", "En cualquier idioma oficial de la Unión Europea, sin restricción territorial", "Solo en la lengua que determine el órgano competente para resolver la solicitud"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 17.4 de la Ley 19/2013 establece que los solicitantes de información podrán dirigirse a las Administraciones Públicas en cualquiera de las lenguas cooficiales del Estado en el territorio en el que radique la Administración en cuestión. En el caso de la Comunitat Valenciana, esto incluye tanto el castellano como el valenciano."
+  },
+  {
+    p: "¿Cuántas causas de inadmisión a trámite de las solicitudes de acceso enumera el artículo 18.1 de la Ley 19/2013?",
+    ops: ["Tres causas", "Cuatro causas", "Cinco causas", "Seis causas"],
+    c: 2,
+    exp: "<strong>Respuesta correcta: C.</strong> El art. 18.1 de la Ley 19/2013 enumera cinco causas de inadmisión a trámite, identificadas con las letras a) a e): información en curso de elaboración o publicación general, información de carácter auxiliar o de apoyo, información que requiera reelaboración, solicitudes dirigidas a órgano incompetente cuando se desconozca el competente, y solicitudes manifiestamente repetitivas o abusivas."
+  },
+  {
+    p: "¿Cuál de las siguientes es una causa de inadmisión a trámite de las solicitudes de acceso, según el artículo 18.1 de la Ley 19/2013?",
+    ops: ["Que la información solicitada contenga datos de carácter personal de cualquier tipo", "Que se refiera a información que tenga carácter auxiliar o de apoyo, como notas, borradores, opiniones, resúmenes, comunicaciones e informes internos o entre órganos o entidades administrativas", "Que el solicitante no acredite la condición de investigador o periodista", "Que la solicitud se presente fuera del horario de atención al público del órgano competente"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 18.1.b) de la Ley 19/2013 establece como causa de inadmisión las solicitudes referidas a información que tenga carácter auxiliar o de apoyo, como notas, borradores, opiniones, resúmenes, comunicaciones e informes internos o entre órganos o entidades administrativas. Esta información preparatoria no goza de la protección del derecho de acceso al no constituir un documento definitivo."
+  },
+  {
+    p: "¿Qué tipo de resolución se exige para inadmitir a trámite una solicitud de acceso a la información, según el artículo 18.1 de la Ley 19/2013?",
+    ops: ["Una resolución verbal comunicada en el momento de presentación de la solicitud", "Una resolución motivada", "Un acuerdo de la Mesa de Contratación del órgano competente", "Una resolución firmada por el Defensor del Pueblo"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 18.1 de la Ley 19/2013 exige que las causas de inadmisión a trámite se hagan constar mediante resolución motivada. Esta exigencia de motivación garantiza al solicitante el conocimiento de las razones de la inadmisión y la posibilidad de impugnarla, evitando rechazos discrecionales sin justificación."
+  },
+  {
+    p: "Si se inadmite una solicitud por desconocerse el órgano competente, según el artículo 18.2 de la Ley 19/2013, ¿qué debe hacer el órgano que acuerda la inadmisión?",
+    ops: ["Nada, basta con notificar la inadmisión sin más trámite al solicitante", "Indicar en la resolución el órgano que, a su juicio, es competente para conocer de la solicitud", "Remitir directamente la solicitud al Consejo de Transparencia y Buen Gobierno para su tramitación", "Archivar definitivamente la solicitud sin posibilidad de presentación de una nueva"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 18.2 de la Ley 19/2013 establece que, cuando se inadmita la solicitud por la causa de la letra d) (desconocerse el órgano competente), el órgano que acuerde la inadmisión deberá indicar en la resolución el órgano que, a su juicio, es competente para conocer de la solicitud. Esta obligación facilita al solicitante reorientar su petición."
+  },
+  {
+    p: "Según el artículo 19.1 de la Ley 19/2013, ¿qué debe hacer el sujeto al que se dirige una solicitud cuando la información no obra en su poder pero conoce al competente?",
+    ops: ["Denegar la solicitud sin más trámite, indicando que la información no obra en su poder", "Remitir la solicitud al competente, si lo conociera, e informar de esta circunstancia al solicitante", "Conservar la solicitud hasta que el solicitante presente una nueva petición dirigida al órgano correcto", "Inadmitir a trámite la solicitud por falta de competencia del órgano receptor"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 19.1 de la Ley 19/2013 establece que si la solicitud se refiere a información que no obra en poder del sujeto al que se dirige, éste la remitirá al competente, si lo conociera, e informará de esta circunstancia al solicitante. Esta previsión protege al solicitante de tener que reiniciar el procedimiento ante el órgano correcto."
+  },
+  {
+    p: "¿En qué plazo debe el solicitante concretar la información cuando ésta no haya sido identificada de forma suficiente, según el artículo 19.2 de la Ley 19/2013?",
+    ops: ["Cinco días, transcurridos los cuales se archivará automáticamente la solicitud", "Diez días, con indicación de que en caso de no hacerlo se le tendrá por desistido", "Quince días hábiles, prorrogables a petición del interesado", "Un mes, coincidiendo con el plazo general de resolución del procedimiento"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 19.2 de la Ley 19/2013 establece que, cuando la solicitud no identifique de forma suficiente la información, se pedirá al solicitante que la concrete en un plazo de diez días, con indicación de que en caso de no hacerlo se le tendrá por desistido, suspendiéndose además el plazo para dictar resolución."
+  },
+  {
+    p: "¿Qué plazo se concede a los terceros cuyos derechos o intereses puedan verse afectados por una solicitud de información, según el artículo 19.3 de la Ley 19/2013?",
+    ops: ["Diez días para presentar las alegaciones que estimen oportunas", "Quince días para que puedan realizar las alegaciones que estimen oportunas, con suspensión del plazo de resolución", "Veinte días hábiles, ampliables por causa justificada", "Un mes desde que tengan conocimiento de la existencia de la solicitud"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 19.3 de la Ley 19/2013 establece que, si la información solicitada pudiera afectar a derechos o intereses de terceros debidamente identificados, se les concederá un plazo de quince días para que puedan realizar alegaciones, debiendo informarse al solicitante de esta circunstancia y de la suspensión del plazo de resolución hasta que se reciban las alegaciones o transcurra el plazo."
+  },
+  {
+    p: "¿Qué ocurre cuando la información solicitada, aun obrando en poder del sujeto al que se dirige, ha sido elaborada principalmente por otro sujeto, según el artículo 19.4 de la Ley 19/2013?",
+    ops: ["El sujeto que la posee debe resolver directamente, sin intervención del sujeto que la elaboró", "Se le remitirá la solicitud al sujeto que elaboró o generó la información en su integridad o parte principal, para que decida sobre el acceso", "La solicitud se archiva automáticamente por falta de competencia del órgano receptor", "Se exige al solicitante que reformule su petición dirigiéndola directamente al sujeto elaborador"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 19.4 de la Ley 19/2013 establece que cuando la información, aun obrando en poder del sujeto al que se dirige, haya sido elaborada o generada en su integridad o en su parte principal por otro sujeto, se le remitirá la solicitud a éste para que decida sobre el acceso. El sujeto autor de la información es quien mejor puede valorar los límites aplicables."
+  },
+  {
+    p: "Según el artículo 20.1 de la Ley 19/2013, ¿en qué plazo máximo debe notificarse la resolución sobre la solicitud de acceso?",
+    ops: ["Quince días desde la presentación de la solicitud", "Un mes desde la recepción de la solicitud por el órgano competente para resolver, ampliable por otro mes si el volumen o complejidad lo requiere", "Dos meses desde la presentación de la solicitud, sin posibilidad de ampliación", "Tres meses desde la recepción de la solicitud, coincidiendo con el plazo general de la LPAC"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 20.1 de la Ley 19/2013 establece que la resolución debe notificarse en el plazo máximo de un mes desde la recepción de la solicitud por el órgano competente para resolver, plazo que podrá ampliarse por otro mes cuando el volumen o la complejidad de la información lo hagan necesario, previa notificación al solicitante."
+  },
+  {
+    p: "¿Qué tipo de resoluciones deben ser motivadas, según el artículo 20.2 de la Ley 19/2013?",
+    ops: ["Únicamente las que conceden el acceso íntegro a la información solicitada", "Las que denieguen el acceso, las que concedan el acceso parcial o por una modalidad distinta a la solicitada, y las que permitan el acceso cuando haya habido oposición de un tercero", "Todas las resoluciones, sin excepción, deben motivarse de forma exhaustiva", "Únicamente las resoluciones dictadas en materia de información reservada o clasificada"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 20.2 de la Ley 19/2013 exige motivación para tres tipos de resoluciones: las que denieguen el acceso, las que concedan el acceso parcial o a través de una modalidad distinta a la solicitada, y las que permitan el acceso cuando haya habido oposición de un tercero. En este último caso debe indicarse que el acceso solo tendrá lugar transcurrido el plazo del art. 22.2."
+  },
+  {
+    p: "Según el artículo 20.3 de la Ley 19/2013, ¿qué ocurre cuando la mera indicación de la existencia o no de la información supondría vulnerar alguno de los límites de acceso?",
+    ops: ["Se concede el acceso automáticamente, ya que prevalece el principio de transparencia", "Se indicará esta circunstancia al desestimarse la solicitud, sin necesidad de confirmar o negar la existencia de la información", "Se traslada la decisión al Consejo de Transparencia y Buen Gobierno, que resuelve en exclusiva estos casos", "Se suspende indefinidamente la tramitación de la solicitud hasta que desaparezca el riesgo de vulneración"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 20.3 de la Ley 19/2013 prevé un supuesto especial: cuando la mera indicación de la existencia o no de la información supusiera vulnerar alguno de los límites del art. 14, se indicará esta circunstancia al desestimar la solicitud, evitando confirmar o negar la existencia misma de la información (la llamada 'ni confirmo ni desmiento')."
+  },
+  {
+    p: "¿Qué efecto tiene el silencio administrativo en materia de acceso a la información pública, según el artículo 20.4 de la Ley 19/2013?",
+    ops: ["Silencio positivo: transcurrido el plazo máximo sin resolución expresa se entiende estimada la solicitud", "Silencio negativo: transcurrido el plazo máximo sin resolución expresa y notificada se entenderá que la solicitud ha sido desestimada", "No produce efecto alguno; la solicitud permanece indefinidamente pendiente de resolución", "Se entiende automáticamente derivada al Consejo de Transparencia y Buen Gobierno"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 20.4 de la Ley 19/2013 establece el silencio administrativo negativo: transcurrido el plazo máximo para resolver sin que se haya dictado y notificado resolución expresa, se entenderá que la solicitud ha sido desestimada. Esto contrasta con la regla general del silencio positivo en otros procedimientos administrativos y permite al solicitante recurrir frente a la desestimación presunta."
+  },
+  {
+    p: "¿Ante qué jurisdicción son recurribles directamente las resoluciones en materia de acceso a la información pública, según el artículo 20.5 de la Ley 19/2013?",
+    ops: ["Ante la jurisdicción civil ordinaria, por tratarse de un derecho de la personalidad", "Ante la Jurisdicción Contencioso-administrativa, sin perjuicio de la posibilidad de interponer la reclamación potestativa del artículo 24", "Ante la jurisdicción social, al tratarse de información relacionada con el empleo público", "Ante el Tribunal Constitucional, mediante recurso de amparo directo"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 20.5 de la Ley 19/2013 establece que las resoluciones dictadas en materia de acceso son recurribles directamente ante la Jurisdicción Contencioso-administrativa, sin perjuicio de la posibilidad de interponer previamente la reclamación potestativa ante el Consejo de Transparencia y Buen Gobierno regulada en el art. 24."
+  },
+  {
+    p: "¿Qué consecuencia tiene el incumplimiento reiterado de la obligación de resolver en plazo, según el artículo 20.6 de la Ley 19/2013?",
+    ops: ["No tiene ninguna consecuencia disciplinaria, solo procesal (silencio negativo)", "Tendrá la consideración de infracción grave a efectos de la aplicación a sus responsables del régimen disciplinario previsto en la correspondiente normativa reguladora", "Da lugar automáticamente al cese del responsable del órgano competente", "Genera responsabilidad penal por prevaricación, en todo caso"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 20.6 de la Ley 19/2013 establece que el incumplimiento reiterado de la obligación de resolver en plazo tendrá la consideración de infracción grave a los efectos de la aplicación a sus responsables del régimen disciplinario previsto en la normativa reguladora correspondiente. Esta previsión refuerza el cumplimiento efectivo de los plazos de resolución."
+  },
+  {
+    p: "Según el artículo 21.1 de la Ley 19/2013, ¿qué deben establecer las Administraciones Públicas para gestionar las solicitudes de información de los ciudadanos?",
+    ops: ["Un registro centralizado único a nivel estatal para todas las solicitudes de acceso", "Sistemas para integrar la gestión de solicitudes de información de los ciudadanos en el funcionamiento de su organización interna", "Una comisión específica formada por al menos cinco funcionarios de carrera del grupo A1", "Un servicio de atención telefónica disponible las 24 horas para la presentación de solicitudes"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 21.1 de la Ley 19/2013 establece que las Administraciones Públicas incluidas en el ámbito del título establecerán sistemas para integrar la gestión de solicitudes de información de los ciudadanos en el funcionamiento de su organización interna. Esta integración garantiza una respuesta eficaz y coordinada a las solicitudes."
+  },
+  {
+    p: "¿Cuál de las siguientes NO es una función de las unidades especializadas de información en el ámbito de la Administración General del Estado, según el artículo 21.2 de la Ley 19/2013?",
+    ops: ["Recibir y dar tramitación a las solicitudes de acceso a la información", "Llevar un registro de las solicitudes de acceso a la información", "Resolver con carácter definitivo todas las reclamaciones presentadas ante el Consejo de Transparencia y Buen Gobierno", "Mantener actualizado un mapa de contenidos en el que queden identificados los distintos tipos de información que obre en poder del órgano"],
+    c: 2,
+    exp: "<strong>Respuesta correcta: C.</strong> Resolver las reclamaciones ante el Consejo de Transparencia y Buen Gobierno no es función de las unidades de información; esa competencia corresponde al propio Consejo (art. 24.6). Las unidades de información, según el art. 21.2, sí tienen entre sus funciones: tramitar solicitudes, llevar un registro, recabar y difundir información, hacer seguimiento de la tramitación, y mantener un mapa de contenidos."
+  },
+  {
+    p: "¿Qué deben hacer las entidades distintas de la Administración General del Estado incluidas en el ámbito de aplicación del título, según el artículo 21.3 de la Ley 19/2013?",
+    ops: ["Crear obligatoriamente una unidad especializada idéntica a las previstas para la AGE", "Identificar claramente el órgano competente para conocer de las solicitudes de acceso", "Delegar la tramitación de todas las solicitudes en el Consejo de Transparencia y Buen Gobierno", "Suscribir un convenio de colaboración con la Administración General del Estado para la gestión conjunta"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 21.3 de la Ley 19/2013 establece una exigencia más flexible para el resto de entidades incluidas en el ámbito de aplicación del título (distintas de la AGE): deberán identificar claramente el órgano competente para conocer de las solicitudes de acceso, sin la obligación más estructurada de crear unidades especializadas con las funciones detalladas del art. 21.2."
+  },
+  {
+    p: "¿Por qué vía debe realizarse preferentemente el acceso a la información, según el artículo 22.1 de la Ley 19/2013?",
+    ops: ["Presencialmente, mediante comparecencia del solicitante en las oficinas del órgano competente", "Por vía electrónica, salvo cuando no sea posible o el solicitante haya señalado expresamente otro medio", "Por correo postal certificado con acuse de recibo, como garantía de notificación fehaciente", "Mediante publicación en el Boletín Oficial correspondiente, mencionando al solicitante"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 22.1 de la Ley 19/2013 establece que el acceso a la información se realizará preferentemente por vía electrónica, salvo cuando no sea posible o el solicitante haya señalado expresamente otro medio. Cuando no pueda darse el acceso en el momento de la notificación de la resolución, deberá otorgarse en un plazo no superior a diez días."
+  },
+  {
+    p: "Si ha existido oposición de un tercero al acceso, ¿cuándo tendrá lugar efectivamente dicho acceso, según el artículo 22.2 de la Ley 19/2013?",
+    ops: ["Inmediatamente, tan pronto se notifique la resolución que concede el acceso", "Una vez concedido el acceso, cuando haya transcurrido el plazo para interponer recurso contencioso-administrativo sin que se haya formalizado, o cuando dicho recurso haya sido resuelto confirmando el derecho a recibir la información", "Transcurridos quince días desde la presentación de la solicitud inicial, sin más trámite", "Cuando lo autorice expresamente el Consejo de Transparencia y Buen Gobierno mediante resolución específica"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 22.2 de la Ley 19/2013 establece que si ha existido oposición de un tercero, el acceso sólo tendrá lugar cuando, habiéndose concedido dicho acceso, haya transcurrido el plazo para interponer recurso contencioso-administrativo sin que se haya formalizado, o haya sido resuelto dicho recurso confirmando el derecho a recibir la información. Es una garantía procesal para el tercero afectado."
+  },
+  {
+    p: "¿Qué ocurre cuando la información solicitada ya ha sido publicada, según el artículo 22.3 de la Ley 19/2013?",
+    ops: ["No procede iniciar el procedimiento de acceso por falta de objeto", "La resolución podrá limitarse a indicar al solicitante cómo puede acceder a ella", "Se debe igualmente remitir una copia íntegra de la información al solicitante", "Se inadmite la solicitud por tratarse de información de publicación general en curso"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 22.3 de la Ley 19/2013 establece que si la información ya ha sido publicada, la resolución podrá limitarse a indicar al solicitante cómo puede acceder a ella. Esto evita duplicar esfuerzos administrativos cuando la información solicitada ya está disponible públicamente, por ejemplo en el Portal de Transparencia."
+  },
+  {
+    p: "¿Es gratuito el acceso a la información pública, según el artículo 22.4 de la Ley 19/2013?",
+    ops: ["No, siempre conlleva el pago de una tasa fijada por la Administración competente", "Sí, el acceso a la información será gratuito, sin perjuicio de que la expedición de copias o la trasposición a un formato diferente pueda dar lugar a exacciones conforme a la normativa de tasas y precios públicos", "Solo es gratuito para las personas físicas; las personas jurídicas deben abonar una tasa", "Solo es gratuito si el solicitante acredita encontrarse en una situación de vulnerabilidad económica"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 22.4 de la Ley 19/2013 establece que el acceso a la información será gratuito. No obstante, la expedición de copias o la trasposición de la información a un formato diferente al original podrá dar lugar a la exigencia de exacciones, conforme a la normativa de tasas y precios públicos aplicable (estatal, autonómica o local)."
+  },
+  {
+    p: "Según el artículo 23.1 de la Ley 19/2013, ¿qué naturaleza tiene la reclamación prevista en el artículo 24 respecto de los recursos administrativos?",
+    ops: ["Es complementaria a los recursos administrativos ordinarios, pudiendo presentarse de forma simultánea", "Tiene la consideración de sustitutiva de los recursos administrativos, conforme a la normativa de procedimiento administrativo común", "Es un trámite previo obligatorio antes de poder presentar el recurso de alzada o reposición", "Solo puede presentarse después de haber agotado la vía administrativa ordinaria"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 23.1 de la Ley 19/2013 establece que la reclamación del art. 24 tendrá la consideración de sustitutiva de los recursos administrativos, de conformidad con lo dispuesto en la normativa de procedimiento administrativo. Esto significa que, si se opta por esta reclamación, no es necesario interponer además recurso de alzada o reposición."
+  },
+  {
+    p: "¿Qué recurso cabe contra las resoluciones dictadas por los órganos previstos en el artículo 2.1.f) de la Ley 19/2013, según el artículo 23.2?",
+    ops: ["La reclamación ante el Consejo de Transparencia y Buen Gobierno, con carácter obligatorio y previo", "Solo cabe la interposición de recurso contencioso-administrativo", "Únicamente el recurso de alzada ante el órgano administrativo superior jerárquico", "El recurso de reposición potestativo, previo al recurso contencioso-administrativo"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 23.2 de la Ley 19/2013 establece una excepción a la regla general: contra las resoluciones dictadas por los órganos previstos en el art. 2.1.f) sólo cabrá la interposición de recurso contencioso-administrativo, quedando excluida la posibilidad de presentar la reclamación potestativa ante el Consejo de Transparencia y Buen Gobierno."
+  },
+  {
+    p: "¿Qué carácter tiene la reclamación ante el Consejo de Transparencia y Buen Gobierno, según el artículo 24.1 de la Ley 19/2013?",
+    ops: ["Carácter obligatorio antes de poder acudir a la vía contencioso-administrativa", "Carácter potestativo y previo a su impugnación en vía contencioso-administrativa", "Carácter exclusivo y excluyente de cualquier otro recurso administrativo o judicial", "Carácter subsidiario, solo procedente cuando no exista otro recurso disponible"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 24.1 de la Ley 19/2013 establece que frente a toda resolución expresa o presunta en materia de acceso podrá interponerse una reclamación ante el Consejo de Transparencia y Buen Gobierno, con carácter potestativo y previo a su impugnación en vía contencioso-administrativa. El solicitante puede elegir acudir directamente a la vía judicial o presentar antes esta reclamación administrativa."
+  },
+  {
+    p: "¿En qué plazo debe interponerse la reclamación ante el Consejo de Transparencia y Buen Gobierno, según el artículo 24.2 de la Ley 19/2013?",
+    ops: ["Quince días desde la notificación del acto impugnado", "Un mes a contar desde el día siguiente al de la notificación del acto impugnado o desde el día siguiente a aquel en que se produzcan los efectos del silencio administrativo", "Dos meses desde la notificación, coincidiendo con el plazo del recurso contencioso-administrativo", "Tres meses desde que el solicitante tenga conocimiento efectivo de la resolución"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 24.2 de la Ley 19/2013 establece que la reclamación se interpondrá en el plazo de un mes a contar desde el día siguiente al de la notificación del acto impugnado, o desde el día siguiente a aquel en que se produzcan los efectos del silencio administrativo (es decir, tras transcurrir el mes sin resolución expresa)."
+  },
+  {
+    p: "¿A qué normativa se ajusta la tramitación de la reclamación ante el Consejo de Transparencia y Buen Gobierno, según el artículo 24.3 de la Ley 19/2013?",
+    ops: ["A un procedimiento específico regulado íntegramente en la propia Ley 19/2013, sin remisión a otra norma", "A lo dispuesto en materia de recursos en la normativa de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común", "Al procedimiento arbitral regulado en la Ley de Arbitraje", "A las normas procesales de la jurisdicción contencioso-administrativa, por analogía"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 24.3 de la Ley 19/2013 establece que la tramitación de la reclamación se ajustará a lo dispuesto en materia de recursos en la normativa de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común (actualmente las Leyes 39/2015 y 40/2015, que sustituyeron a la Ley 30/1992 citada originalmente en el texto)."
+  },
+  {
+    p: "Cuando la denegación del acceso se fundamente en la protección de derechos o intereses de terceros, ¿qué trámite debe darse antes de resolver la reclamación, según el artículo 24.3 de la Ley 19/2013?",
+    ops: ["Trámite de audiencia a las personas que pudieran resultar afectadas, para que aleguen lo que a su derecho convenga", "Informe preceptivo y vinculante de la Agencia Española de Protección de Datos", "Dictamen del Consejo de Estado, con carácter previo a la resolución del Consejo de Transparencia", "Comparecencia obligatoria del solicitante ante el Pleno del Consejo de Transparencia y Buen Gobierno"],
+    c: 0,
+    exp: "<strong>Respuesta correcta: A.</strong> El art. 24.3 de la Ley 19/2013 establece que cuando la denegación del acceso se fundamente en la protección de derechos o intereses de terceros, se otorgará, previamente a la resolución de la reclamación, trámite de audiencia a las personas que pudieran resultar afectadas para que aleguen lo que a su derecho convenga. Esta garantía protege la posición procesal del tercero."
+  },
+  {
+    p: "¿Cuál es el plazo máximo para resolver y notificar la resolución de la reclamación ante el Consejo de Transparencia y Buen Gobierno, según el artículo 24.4 de la Ley 19/2013?",
+    ops: ["Un mes, transcurrido el cual se entenderá estimada la reclamación", "Tres meses, transcurridos los cuales la reclamación se entenderá desestimada", "Seis meses, conforme al plazo general de los procedimientos administrativos", "Cuatro meses, ampliable por otros dos en casos de especial complejidad"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 24.4 de la Ley 19/2013 establece que el plazo máximo para resolver y notificar la resolución será de tres meses, transcurrido el cual la reclamación se entenderá desestimada. Este silencio negativo en la reclamación es coherente con el régimen general de silencio negativo previsto para la propia solicitud de acceso (art. 20.4)."
+  },
+  {
+    p: "Según el artículo 24.5 de la Ley 19/2013, ¿a quién debe comunicar el Presidente del Consejo de Transparencia y Buen Gobierno las resoluciones que dicte en aplicación de dicho artículo?",
+    ops: ["Al Tribunal Constitucional, como garante último de los derechos fundamentales", "Al Defensor del Pueblo", "Al Ministerio Fiscal, para su conocimiento y eventual actuación", "A las Cortes Generales, mediante informe anual remitido al Congreso de los Diputados"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 24.5 de la Ley 19/2013 establece que el Presidente del Consejo de Transparencia y Buen Gobierno comunicará al Defensor del Pueblo las resoluciones que dicte en aplicación de este artículo. Esta comunicación al Defensor del Pueblo permite a esta institución conocer la aplicación práctica del derecho de acceso y, en su caso, ejercer sus propias funciones de supervisión."
+  },
+  {
+    p: "¿Cómo se publican las resoluciones del Consejo de Transparencia y Buen Gobierno, según el artículo 24.5 de la Ley 19/2013?",
+    ops: ["Mediante su inserción íntegra en el Boletín Oficial del Estado, sin excepciones", "Previa disociación de los datos de carácter personal que contuvieran, por medios electrónicos y en los términos que se establezcan reglamentariamente, una vez notificadas a los interesados", "No se publican; tienen carácter reservado y solo se comunican a las partes del procedimiento", "Mediante notificación exclusiva al solicitante, sin publicidad general de la resolución"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 24.5 de la Ley 19/2013 establece que las resoluciones del Consejo de Transparencia y Buen Gobierno se publicarán, previa disociación de los datos de carácter personal que contuvieran, por medios electrónicos y en los términos que se establezcan reglamentariamente, una vez se hayan notificado a los interesados. Esto garantiza transparencia sobre los criterios de resolución, preservando la privacidad."
+  },
+  {
+    p: "¿A quién corresponde, con carácter general, la competencia para conocer de las reclamaciones en materia de acceso, según el artículo 24.6 de la Ley 19/2013?",
+    ops: ["A los Tribunales Superiores de Justicia de cada Comunidad Autónoma", "Al Consejo de Transparencia y Buen Gobierno, salvo en los supuestos en que las Comunidades Autónomas atribuyan dicha competencia a un órgano específico, conforme a la disposición adicional cuarta de la Ley", "Exclusivamente al Defensor del Pueblo, en su función de garantía de los derechos ciudadanos", "Al Consejo de Estado, como órgano consultivo supremo del Gobierno"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 24.6 de la Ley 19/2013 establece que la competencia para conocer de las reclamaciones corresponde con carácter general al Consejo de Transparencia y Buen Gobierno, salvo en los supuestos en que las Comunidades Autónomas atribuyan dicha competencia a un órgano específico propio, de acuerdo con lo establecido en la disposición adicional cuarta de la propia Ley."
+  },
+  {
+    p: "¿Puede limitarse el derecho de acceso cuando suponga un perjuicio para las funciones administrativas de vigilancia, inspección y control, según el artículo 14.1.g) de la Ley 19/2013?",
+    ops: ["No, las funciones de vigilancia e inspección no figuran entre los límites previstos en la ley", "Sí, este límite está expresamente previsto en la letra g) del artículo 14.1", "Solo si la inspección afecta a empresas privadas, no a actuaciones de inspección interna de la propia Administración", "Solo cuando exista resolución judicial previa que así lo establezca expresamente"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 14.1.g) de la Ley 19/2013 prevé expresamente como límite al derecho de acceso el perjuicio que pudiera causarse a las funciones administrativas de vigilancia, inspección y control. Este límite, como todos los previstos en el art. 14, debe aplicarse de forma justificada y proporcionada, conforme al art. 14.2."
+  },
+  {
+    p: "¿Está incluida la 'política económica y monetaria' entre los límites del derecho de acceso del artículo 14.1 de la Ley 19/2013?",
+    ops: ["No, este aspecto queda fuera del catálogo de límites previsto en la ley", "Sí, figura expresamente en la letra i) del artículo 14.1", "Solo se incluye de forma indirecta, a través del límite de los intereses económicos y comerciales", "Solo afecta a la información publicada por el Banco de España, no por otras entidades"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 14.1.i) de la Ley 19/2013 incluye expresamente la política económica y monetaria como uno de los doce límites al derecho de acceso, distinta de la letra h) que se refiere a los intereses económicos y comerciales. Ambos límites están claramente diferenciados en el listado del precepto."
+  },
+  {
+    p: "¿Cuál es el título y capítulo de la Ley 19/2013 en el que se regula el derecho de acceso a la información pública según el temario?",
+    ops: ["Título II, Capítulo I: Buen Gobierno", "Título I, Capítulo III: Derecho de acceso a la información pública", "Título I, Capítulo II: Publicidad activa", "Título III, Capítulo I: Régimen sancionador"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El derecho de acceso a la información pública se regula en el Título I (Transparencia de la actividad pública), Capítulo III, de la Ley 19/2013. Este capítulo se estructura a su vez en tres secciones: régimen general (arts. 12-16), ejercicio del derecho de acceso (arts. 17-22) y régimen de impugnaciones (arts. 23-24)."
+  }
+];
+
+// ── ALEATORIZACIÓN ──
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function prepararPreguntas() {
+  const mezcladas = shuffle(BANCO);
+  return mezcladas.map(q => {
+    const textoCorrecta = q.ops[q.c];
+    const opsNuevas = shuffle(q.ops);
+    const nuevoC = opsNuevas.indexOf(textoCorrecta);
+    return { p: q.p, ops: opsNuevas, c: nuevoC, exp: q.exp };
+  });
+}
+
+let preguntas = [];
+let respondidas = 0, correctas = 0, incorrectas = 0;
+
+function actualizarBarra() {
+  const pct = preguntas.length ? (respondidas / preguntas.length) * 100 : 0;
+  document.getElementById('barraFill').style.width = pct + '%';
+  document.getElementById('barraNum').textContent = respondidas + ' / ' + preguntas.length;
+  document.getElementById('scoreOk').textContent = '✓ ' + correctas;
+  document.getElementById('scoreKo').textContent = '✗ ' + incorrectas;
+}
+
+function responder(qi, oi) {
+  const q = preguntas[qi];
+  const btns = document.querySelectorAll('[data-qi="' + qi + '"]');
+  btns.forEach(b => b.disabled = true);
+  btns.forEach((b, j) => {
+    if (j === q.c) b.classList.add('correcta');
+    else if (j === oi && oi !== q.c) b.classList.add('incorrecta');
+  });
+  document.getElementById('exp-' + qi).classList.add('visible');
+  respondidas++;
+  if (oi === q.c) correctas++; else incorrectas++;
+  actualizarBarra();
+  if (respondidas === preguntas.length) setTimeout(mostrarResultado, 700);
+}
+
+function mostrarResultado() {
+  const pct = Math.round((correctas / preguntas.length) * 100);
+  document.getElementById('resPunt').innerHTML = correctas + ' <span>/ ' + preguntas.length + '</span>';
+  document.getElementById('resCorr').textContent = correctas;
+  document.getElementById('resIncorr').textContent = incorrectas;
+  document.getElementById('resPct').textContent = pct + '%';
+
+  let txt, col, bg;
+  if (pct >= 90)      { txt = '🏆 Sobresaliente'; col = '#166534'; bg = '#f0fdf4'; }
+  else if (pct >= 75) { txt = '✅ Notable';        col = '#1e3a5f'; bg = '#eff6ff'; }
+  else if (pct >= 60) { txt = '📘 Aprobado';       col = '#92400e'; bg = '#fffbeb'; }
+  else                { txt = '❌ Insuficiente — ¡Sigue practicando!'; col = '#991b1b'; bg = '#fef2f2'; }
+
+  document.getElementById('resCalif').innerHTML =
+    '<span class="calif-badge" style="background:' + bg + ';color:' + col + '">' + txt + '</span>';
+
+  const el = document.getElementById('resultado');
+  el.classList.add('visible');
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function render() {
+  respondidas = 0; correctas = 0; incorrectas = 0;
+  preguntas = prepararPreguntas();
+  actualizarBarra();
+
+  const main = document.getElementById('mainContent');
+  main.innerHTML = '';
+  const letras = ['A','B','C','D'];
+
+  preguntas.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const opsHTML = q.ops.map((op, j) =>
+      `<button class="opcion" data-qi="${i}" onclick="responder(${i},${j})">
+        <span class="letra">${letras[j]})</span><span>${op}</span>
+      </button>`
+    ).join('');
+    card.innerHTML =
+      `<div class="card-num">Pregunta ${i + 1} de ${preguntas.length}</div>
+       <div class="card-pregunta">${q.p}</div>
+       <div class="opciones">${opsHTML}</div>
+       <div class="explicacion" id="exp-${i}">${q.exp}</div>`;
+    main.appendChild(card);
+  });
+
+  const sep = document.createElement('div');
+  sep.className = 'divider';
+  sep.textContent = 'Fin del test';
+  main.appendChild(sep);
+
+  const res = document.createElement('div');
+  res.className = 'resultado';
+  res.id = 'resultado';
+  res.innerHTML =
+    `<div class="resultado-eyebrow">Resultado final</div>
+     <h2>Test completado</h2>
+     <div class="resultado-nota" id="resPunt">0 <span>/ 50</span></div>
+     <div id="resCalif"></div>
+     <div class="stats">
+       <div class="stat"><div class="stat-num" id="resCorr" style="color:#166534">0</div><div class="stat-lab">Correctas</div></div>
+       <div class="stat"><div class="stat-num" id="resIncorr" style="color:#991b1b">0</div><div class="stat-lab">Incorrectas</div></div>
+       <div class="stat"><div class="stat-num" id="resPct">0%</div><div class="stat-lab">% aciertos</div></div>
+     </div>
+     <p class="resultado-hint">Desplázate hacia arriba para revisar las explicaciones de cada pregunta.</p>
+     <button class="btn btn-naranja" onclick="render(); window.scrollTo({top:0,behavior:'smooth'})">↺ Repetir con nuevo orden</button>`;
+  main.appendChild(res);
+}
+
+render();
+</script>
+</body>
+</html>
